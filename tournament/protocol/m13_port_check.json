@@ -1,0 +1,137 @@
+{
+ "tf_version": "2.15.1",
+ "models": {
+  "250": {
+   "tf_total": 1836569,
+   "tf_trainable": 1830040,
+   "torch_keras_count": {
+    "trainable": 1830040,
+    "non_trainable": 6529,
+    "total": 1836569
+   },
+   "params_equal": true,
+   "max_abs_logit_diff_tf_vs_torch": 5.960464477539062e-07,
+   "max_abs_logit": 1.8121061325073242,
+   "max_abs_diff_pad100_vs_pad384": 6.854534149169922e-07
+  },
+  "1001": {
+   "tf_total": 2125704,
+   "tf_trainable": 2119175,
+   "torch_keras_count": {
+    "trainable": 2119175,
+    "non_trainable": 6529,
+    "total": 2125704
+   },
+   "params_equal": true,
+   "max_abs_logit_diff_tf_vs_torch": 4.470348358154297e-07,
+   "max_abs_logit": 1.5641438961029053,
+   "max_abs_diff_pad100_vs_pad384": 5.364418029785156e-07
+  },
+  "33": {
+   "tf_total": 1753024,
+   "tf_trainable": 1746495,
+   "torch_keras_count": {
+    "trainable": 1746495,
+    "non_trainable": 6529,
+    "total": 1753024
+   },
+   "params_equal": true,
+   "max_abs_logit_diff_tf_vs_torch": 5.960464477539062e-07,
+   "max_abs_logit": 1.8979369401931763,
+   "max_abs_diff_pad100_vs_pad384": 4.172325134277344e-07
+  },
+  "682": {
+   "tf_total": 2002889,
+   "tf_trainable": 1996360,
+   "torch_keras_count": {
+    "trainable": 1996360,
+    "non_trainable": 6529,
+    "total": 2002889
+   },
+   "params_equal": true,
+   "max_abs_logit_diff_tf_vs_torch": 6.556510925292969e-07,
+   "max_abs_logit": 2.2345545291900635,
+   "max_abs_diff_pad100_vs_pad384": 5.364418029785156e-07
+  }
+ },
+ "filter_equal": true,
+ "preprocess_max_abs_diff": 0.0,
+ "resize": {
+  "resize_bilinear_37": {
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "resize_bilinear_60": {
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "resize_bilinear_83": {
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "resize_bicubic_37": {
+   "nan_pattern_equal": true,
+   "max_abs_diff": 1.7881393432617188e-07
+  },
+  "resize_bicubic_60": {
+   "nan_pattern_equal": true,
+   "max_abs_diff": 1.7881393432617188e-07
+  },
+  "resize_bicubic_83": {
+   "nan_pattern_equal": true,
+   "max_abs_diff": 1.7881393432617188e-07
+  },
+  "resize_nearest_37": {
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "resize_nearest_60": {
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "resize_nearest_83": {
+   "nan_pattern_equal": true,
+   "max_abs_diff": 0.0
+  }
+ },
+ "flip_equal": true,
+ "train_step": {
+  "steps": 12,
+  "awp_start": 3,
+  "tf_loss": [
+   3.3679864406585693,
+   3.1488077640533447,
+   2.9399352073669434,
+   6.363473892211914,
+   6.031760215759277,
+   6.543788909912109,
+   6.060659408569336,
+   5.630257606506348,
+   5.294958591461182,
+   5.062426567077637,
+   5.649104595184326,
+   5.566043853759766
+  ],
+  "torch_loss": [
+   3.3679864406585693,
+   3.1488075256347656,
+   2.9399352073669434,
+   2.7483792304992676,
+   2.594309091567993,
+   2.876850128173828,
+   2.6693851947784424,
+   2.4874086380004883,
+   2.346888303756714,
+   2.25016188621521,
+   2.503756284713745,
+   2.4703097343444824
+  ],
+  "max_rel_weight_diff": 1.9391096429899335e-05,
+  "worst_tensor": "blocks.4.expand.bias",
+  "max_abs_loss_diff_before_awp": 2.384185791015625e-07,
+  "update_rel_err_median": 5.709801371267531e-06,
+  "update_rel_err_max": 0.000504299474414438,
+  "update_rel_err_worst": "blocks.7.bn2.weight",
+  "note": "после старта AWP их history['loss'] — среднее двух вызовов compiled_loss (до и после сдвига весов), у нас — потеря до сдвига"
+ }
+}

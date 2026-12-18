@@ -1,0 +1,29 @@
+# M11 А: официальное разбиение Slovo, a1_big. Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../a0.yaml
+experiment: M11
+condition: slovo_official_a1_big
+plan:
+  seeds:
+  - 0
+  - 1
+  - 2
+  folds:
+  - main
+data:
+  dataset: slovo
+  cache: cache/slovo.npz
+  split: splits/slovo_official.json
+  fold: null
+  disjoint:
+  - - train
+    - val
+  partial_split_ok: false
+aug:
+  boundary_inward_only: true
+train:
+  steps: 11381
+  eval_every: 569
+  ema: true
+model:
+  d_model: 256
+  n_layers: 6

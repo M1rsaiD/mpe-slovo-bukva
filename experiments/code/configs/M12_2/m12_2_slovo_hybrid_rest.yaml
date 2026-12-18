@@ -1,0 +1,36 @@
+# M12-2: справочно: гибрид с rest_mlp (все 85 точек, как A1). Сгенерировано scripts/m12_2_configs.py — правки вносить туда.
+base: ../models/slgcn_hybrid.yaml
+experiment: M12_2
+condition: m12_2_slovo_hybrid_rest
+plan:
+  seeds:
+  - 0
+  folds:
+  - fold1
+  - fold2
+  - fold3
+  - fold4
+  - fold5
+data:
+  dataset: slovo
+  cache: cache/slovo.npz
+  split: splits/slovo_p5.json
+  fold: null
+  disjoint:
+  - - train
+    - val
+  - - train
+    - test
+  - - val
+    - test
+  partial_split_ok: false
+aug:
+  boundary_inward_only: true
+train:
+  steps: 14488
+  eval_every: 724
+  ema: true
+  compile: false
+model:
+  rest_mlp: true
+  keep_ramp_steps: 5795

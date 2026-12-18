@@ -1,0 +1,30 @@
+# M11 Б: итоговая A2 (Б-3). Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../a0.yaml
+experiment: M11B
+condition: asl_final_a2
+plan:
+  seeds:
+  - 0
+  folds:
+  - all
+data:
+  dataset: asl_signs
+  cache: cache/asl_signs_zero.npz
+  split: splits/asl_signs_final.json
+  fold: null
+  disjoint:
+  - - train
+    - val
+  partial_split_ok: false
+  has_test: false
+  extractor: asl-signs:kaggle-legacy-holistic-543
+aug:
+  boundary_inward_only: true
+train:
+  steps: 73811
+  eval_every: 3691
+  ema: true
+  merge_val: true
+  select: last
+model:
+  graph: false

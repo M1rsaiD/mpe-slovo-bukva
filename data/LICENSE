@@ -1,0 +1,17 @@
+Data licence of this repository
+
+All data files of this repository, that is everything in the folders results/ and splits/, are licensed
+under the Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0):
+
+    https://creativecommons.org/licenses/by-sa/4.0/
+    legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+    (full text also in splits/LICENSE)
+
+Copyright (c) 2026 the authors of this repository (see the repository LICENSE).
+
+Parts of these files are derived from the Slovo and Bukva datasets, which are distributed under
+"Public license with attribution and conditions reserved", a reworking of CC BY-SA 4.0. Their
+attribution, the list of derived files and the changes made are given in data/NOTICE.md.
+
+The source code of the repository is licensed under the MIT License (the repository LICENSE);
+third-party code keeps its own licence (THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,14 @@
+# ST-GCN (Yan et al., AAAI 2018) on the 27-node MPE graph (§3.2): 10 blocks, temporal kernel 9, all 6 channels of N2.
+base: ../common.yaml
+model:
+  arch: stgcn
+  input: mpk
+  in_channels: [0, 1, 2, 3, 4, 5]
+  blocks: [[64, 1], [64, 1], [64, 1], [64, 1], [128, 2], [128, 1], [128, 1], [256, 2], [256, 1], [256, 1]]
+  t_kernel: 9
+  T: 32
+  dropout: 0.1
+  eps: 1.0e-3
+  clip: 10.0
+  emb_dim: 256
+  emb_scale: 16.0

@@ -1,0 +1,27 @@
+# M9.2: предобучение A1 (рецепт M6 + EMA). Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../a0.yaml
+experiment: M9
+condition: pretrain_bukva_a1
+plan:
+  seeds:
+  - 0
+  - 1
+  - 2
+  folds:
+  - all
+data:
+  dataset: bukva
+  cache: cache/bukva.npz
+  split: splits/bukva_pretrain_all.json
+  fold: null
+  disjoint:
+  - - train
+    - val
+  partial_split_ok: false
+  has_test: false
+aug:
+  boundary_inward_only: false
+train:
+  steps: 2798
+  eval_every: 140
+  ema: true

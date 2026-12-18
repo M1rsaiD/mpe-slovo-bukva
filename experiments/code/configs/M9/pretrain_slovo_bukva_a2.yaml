@@ -1,0 +1,43 @@
+# M9.2b: предобучение A2 (A1 + graph: false) на Slovo + Bukva. Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../a0.yaml
+experiment: M9
+condition: pretrain_slovo_bukva_a2
+plan:
+  seeds:
+  - 0
+  - 1
+  - 2
+  folds:
+  - all
+data:
+  sets:
+    slovo:
+      dataset: slovo
+      cache: cache/slovo.npz
+      split: splits/slovo_pretrain_all.json
+      fold: all
+      disjoint:
+      - - train
+        - val
+      partial_split_ok: false
+      has_test: false
+      boundary_inward_only: true
+    bukva:
+      dataset: bukva
+      cache: cache/bukva.npz
+      split: splits/bukva_pretrain_all.json
+      fold: all
+      disjoint:
+      - - train
+        - val
+      partial_split_ok: false
+      has_test: false
+      boundary_inward_only: false
+aug:
+  boundary_inward_only: per_set
+train:
+  steps: 18407
+  eval_every: 920
+  ema: true
+model:
+  graph: false

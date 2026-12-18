@@ -1,0 +1,14 @@
+# M11-Г2: оригинальный код SL-GCN SAM-SLR (@de6c53a6, поток joints) в нашем цикле обучения — mpk.baselines.SLGCNOrig.
+# groups, block_size, keep_rate — их train_joint.yaml; keep_ramp_steps — доля 100/250 бюджета шагов (задаёт конфиг серии).
+base: ../common.yaml
+model:
+  arch: slgcn_orig
+  input: mpk
+  feat: orig               # M12-1: orig — их 3 канала; mpk6 — наши 6 признаков Н2
+  groups: 16
+  block_size: 41
+  keep_rate: 0.9
+  keep_ramp_steps: null
+  T: 32
+  emb_dim: 256
+  emb_scale: 16.0

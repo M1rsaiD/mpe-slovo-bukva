@@ -1,0 +1,10 @@
+# Cache build (SPEC_MPK §2, §5.0). Paths are relative to the repository root; edit them or create the symlinks
+# described in README.md (data/e0 = landmark runs of e0/, data/bukva_annotations.csv = official Bukva annotations).
+e0_runs: data/e0
+out_dir: cache
+bukva_annotations: data/bukva_annotations.csv
+bukva_margin: 5            # frames around a Bukva sign for boundary shifts of ±5 (§4); ≥ aug.boundary_shift
+e0_model_sha256: e2dab61191e2dcd0a15f943d8e3ed1dce13c82dfa597b9dd39f562975a50c3f8
+datasets:
+  slovo: {e0: e0_slovo, dataset: slovo, crop: false, exclude_glosses: []}          # no_event is kept, as in E1 (§3.7)
+  bukva: {e0: e0_bukva, dataset: bukva, crop: true, exclude_glosses: [no_event]}   # §5.0: no_event only in trimmed/

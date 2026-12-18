@@ -1,0 +1,36 @@
+# M12-1: slgcn_orig, вход A3 (orig), наш рецепт (EMA). Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../models/slgcn_orig.yaml
+experiment: M12
+condition: m12_1_bukva_slgcn_orig_A3
+plan:
+  seeds:
+  - 0
+  folds:
+  - fold1
+  - fold2
+  - fold3
+  - fold4
+  - fold5
+data:
+  dataset: bukva
+  cache: cache/bukva.npz
+  split: splits/bukva_p5.json
+  fold: null
+  disjoint:
+  - - train
+    - val
+  - - train
+    - test
+  - - val
+    - test
+  partial_split_ok: false
+aug:
+  boundary_inward_only: false
+train:
+  steps: 2154
+  eval_every: 108
+  ema: true
+  compile: false
+model:
+  feat: orig
+  keep_ramp_steps: 862

@@ -1,0 +1,16 @@
+# E1 baseline (Transformer of E1.1–E1.5): E1 input — 67 landmarks x, y in E1 normalisation + mask.
+# Training recipe and augmentations are shared (common.yaml, §9 item 4); T = 64 — a hyperparameter of the E1 model (T_fix).
+base: ../common.yaml
+model:
+  arch: transformer_cls
+  input: e1
+  T: 64
+  d_model: 256
+  n_layers: 4
+  heads: 4
+  d_ff: 1024
+  dropout: 0.1
+  eps: 1.0e-3
+  clip: 10.0
+  emb_dim: 256
+  emb_scale: 16.0

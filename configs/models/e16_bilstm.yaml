@@ -1,0 +1,16 @@
+# E1.6 (baseline models of the earlier paper): 2-layer BiLSTM, 512 per direction + additive attention. Input: body channel x, y + m.
+# attn_dim — not given in the paper [start].
+base: ../common.yaml
+model:
+  arch: bilstm_attn
+  input: mpk
+  in_channels: [0, 1, 4]
+  hidden: 512
+  n_layers: 2
+  attn_dim: 256
+  T: 32
+  dropout: 0.1
+  eps: 1.0e-3
+  clip: 10.0
+  emb_dim: 256
+  emb_scale: 16.0

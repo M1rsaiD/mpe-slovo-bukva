@@ -1,0 +1,39 @@
+# M11P: пилот, протокол M9.7: ft 209.5 эпох × 146 записей. Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../models/slgcn_orig.yaml
+experiment: M11P
+condition: pilot_all_sb_ft_slgcn_orig
+plan:
+  seeds:
+  - 0
+  - 1
+  - 2
+  folds:
+  - test003
+data:
+  dataset: pilot
+  cache: cache/pilot.npz
+  split: splits/pilot_loso.json
+  fold: null
+  disjoint:
+  - - train
+    - test
+  - - val
+    - test
+  partial_split_ok: false
+aug:
+  boundary_inward_only: true
+train:
+  steps: 239
+  eval_every: 12
+  ema: true
+  ema_warmup: true
+  compile: false
+  merge_val: true
+  select: last
+model:
+  keep_ramp_steps: 96
+finetune:
+  init_from: '{runs}/M11P/pretrain_sb_slgcn_orig/all/seed{seed}/best.pt'
+  freeze_steps: 48
+  unfreeze_every: 16
+  backbone_lr_mult: 0.1

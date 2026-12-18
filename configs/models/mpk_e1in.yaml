@@ -1,0 +1,6 @@
+# Bridge M2: MPE A0 on the E1 input — E1 values (E1 normalisation, x, y, mask) in the 85-landmark layout: pose 6 + hands 42 of
+# the 67 E1 landmarks, no face (mask 0); the other 19 E1 pose landmarks have no place in the MPE graph — a discrepancy (report).
+base: ../a0.yaml
+model:
+  input: e1
+  norm: none

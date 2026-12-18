@@ -1,0 +1,17 @@
+# Bridge M2: E1 Transformer (same hyperparameters as e1_transformer.yaml) on the MPE input — 85 landmarks, N2, all 6 channels.
+# Only the input changes (model.input, in_channels).
+base: ../common.yaml
+model:
+  arch: transformer_cls
+  input: mpk
+  in_channels: [0, 1, 2, 3, 4, 5]
+  T: 64
+  d_model: 256
+  n_layers: 4
+  heads: 4
+  d_ff: 1024
+  dropout: 0.1
+  eps: 1.0e-3
+  clip: 10.0
+  emb_dim: 256
+  emb_scale: 16.0

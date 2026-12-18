@@ -1,0 +1,33 @@
+{
+ "recipe": {
+  "stgcn": {
+   "best": "mpkrec",
+   "val_top1_mean": {
+    "mpkrec": 0.6801883061726888,
+    "e1rec": 0.6570286393165589
+   },
+   "n_runs": 15
+  },
+  "slgcn": {
+   "best": "mpkrec",
+   "val_top1_mean": {
+    "mpkrec": 0.6718492825826009,
+    "e1rec": 0.6681170701980591
+   },
+   "n_runs": 15
+  },
+  "e1_transformer": {
+   "best": "e1rec",
+   "val_top1_mean": {
+    "mpkrec": 0.6226826310157776,
+    "e1rec": 0.6608292818069458
+   },
+   "n_runs": 15
+  }
+ },
+ "window": {
+  "confirm": false,
+  "slovo": "+0.4 [-0.4; +1.1], difference not established (5 pairs)",
+  "bukva": "-0.5 [-1.1; +0.1], difference not established (5 pairs)"
+ }
+}

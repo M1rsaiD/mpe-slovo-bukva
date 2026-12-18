@@ -1,0 +1,13 @@
+runs/
+cache/
+data/*
+!data/LICENSE
+!data/NOTICE.md
+/models/
+figures*/
+*.npz
+*.pt
+*.onnx
+*.task
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,61 @@
+# Shared recipe of all models (SPEC_MPK §4–5): everything except the model block. [start] — starting values.
+# Model: configs/a0.yaml (MPE A0) or configs/models/*.yaml (baselines) — `base: common.yaml` + model block.
+seed: null                 # required: --seed
+device: cuda
+loss:
+  label_smoothing: 0.1
+  lambda_emb: 0.5          # [start]
+  beta_part: 0.1           # [start]
+aug:
+  boundary_shift: 5        # §4; Slovo/pilot — inward only
+  boundary_inward_only: null   # set in the dataset config
+  min_keep_frac: 0.5       # an inward shift keeps ≥ half of the clip (not set by SPEC; conservative)
+  tempo: [0.5, 2.0]
+  p_drop: 0.1
+  p_dup: 0.3
+  p_hand_drop: [0.20, 0.25]
+  rot_deg: 15.0            # [start]
+  scale: [0.9, 1.1]        # [start]
+  shift: 0.05              # [start] "small shift", fraction of frame width
+  hand_jitter: 0.002       # [start] σ of hand-landmark noise, fraction of frame width
+  window: mpk              # M7 (§10.2 item 5): e1 — window of the SPEC_E1 v0.2 recipe (sample_clip, time_scale) instead of tempo/boundaries
+  spatial: mpk             # M7: e1 — spatial augmentations of SPEC_E1 v0.2 in E1 normalisation (e1 input only)
+  e1: {time_scale: [0.8, 1.2], rot_deg: 15.0, scale: [0.9, 1.1], shift: 0.1, noise_std: 0.01, p_hand_drop: 0.1}
+train:
+  steps: null              # required in the dataset config
+  warmup_frac: 0.05
+  batch_size: 128          # as E1 (the step budget is the same for all models, §4)
+  lr: 1.0e-3
+  weight_decay: 0.05
+  eval_every: null
+  compile: true            # torch.compile: ≈66 vs 36 steps/s (batch 128, RTX 5080)
+  augment: true            # A-no-aug: false
+  ema: false               # A-EMA: true (a training technique: if adopted — for all models)
+  ema_decay: 0.999         # [start] §6
+  ema_decay_short: 0.99    # [start] when steps < ema_short_below
+  ema_short_below: 3000
+  ema_warmup: false        # M9.7: true — decay_t = min(decay, (1+t)/(10+t)); false — earlier runs
+  refit_trainval: false    # §5.0 item 3 (pilot): true — then retrain on train ∪ val for best_step steps
+  merge_val: false         # M7 (§10.3 item 7): true — train ∪ val from the start, step budget fixed in advance
+  select: best_val         # best_val | last — checkpoint by val or the last step (M7, pilot)
+  deterministic: false     # true ≈ twice slower; SDPA backward is non-deterministic anyway (as in E1, warn_only)
+finetune:                  # §4 [decided]: fine-tuning — init_from: path to best.pt, backbone_lr_mult: 0.1
+  init_from: false         # false — from scratch
+  freeze_steps: 0          # steps with a frozen encoder (§4: 10–30 epochs → in steps)
+  unfreeze_every: 0        # steps between unfreezing layer groups top-down (0 — all at once)
+  backbone_lr_mult: 1.0
+dominant:                  # A-dominant (§6): detected — mirror left-handed signers (x → 1 − x, swap sides)
+  mode: none
+  ratio: 1.25              # as E1: the hand with ≥ 1.25× the frames of the other is dominant, otherwise unclear
+synth:                     # A-synth (§6): E1 synthetic signers unchanged, train only
+  enabled: false
+  n_per_signer: 5          # as E1
+  params:
+    shoulder_scale: [0.9, 1.1]
+    arm_scale: [0.9, 1.1]
+    hand_scale: [0.9, 1.1]
+    rot_deg: [-10.0, 10.0]
+eval:
+  latency_runs: 100        # §6 test 6: median of 100 runs, batch 1, CPU
+  n_bootstrap: 2000
+  ci: 0.95

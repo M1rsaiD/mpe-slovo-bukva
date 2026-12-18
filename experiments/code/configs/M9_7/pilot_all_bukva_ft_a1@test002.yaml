@@ -1,0 +1,37 @@
+# пилот, новый протокол: бюджет ft 209.5 эпох × 179 записей. Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../a0.yaml
+experiment: M9_7
+condition: pilot_all_bukva_ft_a1
+plan:
+  seeds:
+  - 0
+  - 1
+  - 2
+  folds:
+  - test002
+data:
+  dataset: pilot
+  cache: cache/pilot.npz
+  split: splits/pilot_loso.json
+  fold: null
+  disjoint:
+  - - train
+    - test
+  - - val
+    - test
+  partial_split_ok: false
+aug:
+  boundary_inward_only: true
+train:
+  steps: 293
+  eval_every: 15
+  compile: false
+  merge_val: true
+  select: last
+  ema: true
+  ema_warmup: true
+finetune:
+  init_from: '{runs}/M9/pretrain_bukva_a1/all/seed{seed}/best.pt'
+  freeze_steps: 59
+  unfreeze_every: 20
+  backbone_lr_mult: 0.1

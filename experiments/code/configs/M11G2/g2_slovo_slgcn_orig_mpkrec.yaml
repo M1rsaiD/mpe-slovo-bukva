@@ -1,0 +1,35 @@
+# M11-Г2-2: оригинальный SL-GCN SAM-SLR, наш рецепт (EMA). Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../models/slgcn_orig.yaml
+experiment: M11G2
+condition: g2_slovo_slgcn_orig_mpkrec
+plan:
+  seeds:
+  - 0
+  folds:
+  - fold1
+  - fold2
+  - fold3
+  - fold4
+  - fold5
+data:
+  dataset: slovo
+  cache: cache/slovo.npz
+  split: splits/slovo_p5.json
+  fold: null
+  disjoint:
+  - - train
+    - val
+  - - train
+    - test
+  - - val
+    - test
+  partial_split_ok: false
+aug:
+  boundary_inward_only: true
+train:
+  steps: 14488
+  eval_every: 724
+  ema: true
+  compile: false
+model:
+  keep_ramp_steps: 5795

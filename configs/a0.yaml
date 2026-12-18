@@ -1,0 +1,35 @@
+# MPE A0 (SPEC_MPK §3–4). [start] — starting values; change only by validation, with a log entry.
+base: common.yaml
+model:
+  input: mpk               # bridge M2: e1 — E1 values (together with norm: none)
+  arch: mpk                # registry of model.build_model: mpk | baselines mpk.baselines.REGISTRY
+  d_model: 192             # [start] §3.5
+  n_layers: 3              # [start] §3.5
+  heads: 4
+  ff_mult: 4
+  conv_k: 15               # Conformer depthwise convolution
+  tconv_k: 5               # Conv1D k=5
+  gc_channels: [64, 128]   # 6 → 64 → 128 → D
+  dropout: 0.1
+  T: 32                    # [decided] §2.3
+  emb_dim: 256
+  emb_scale: 16.0          # [start] s
+  eps: 1.0e-3              # §3.1
+  clip: 10.0               # §3.1
+  # levers of the M3/M4 variants (§6) — A0 values here; a variant changes exactly one key
+  features: [body, local, mask]   # A-body [body, mask]; A-hand [local, mask]; A-mask [body, local]
+  use_z: false             # A-z (cache with z)
+  norm: window             # A-norm-frame: frame; A-no-norm: none (local channel is dropped)
+  hand_angles: false       # A-angles
+  use_face: true           # A-face: false
+  graph: true              # A-no-graph: false
+  hand_nodes: a0           # A-nodes: alt
+  far_edges: true          # A-long-range: false
+  streams: [J, B]          # A-bones [J]; A-motion [J, B, V]
+  fusion: mid              # A-late: late
+  part_tokens: true        # A-no-tokens: false
+  temporal: conformer      # A-transf: transformer
+  tconv: true              # A-no-conv: false
+  pool: attention          # A-pool: mean
+  shared_hands: false      # A-shared-hands: true
+  masked_bn: false         # A-maskBN: true

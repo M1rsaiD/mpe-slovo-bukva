@@ -1,0 +1,27 @@
+# M12-2, поправка 0052 (M12_2_prereg.md): узкий гибрид — как slgcn_hybrid.yaml (части, внимание, без rest_mlp, та же голова),
+# их блоки с шириной widths вместо (64, 128, 256): параметров ≈ ориг. SL-GCN — mpk.hybrid_narrow (точка входа scripts/m12_2n_train.py).
+# Блок model — копия slgcn_hybrid.yaml (load_config не допускает новых ключей поверх базы) + arch и widths.
+base: ../common.yaml
+model:
+  arch: slgcn_hybrid_narrow
+  input: mpk
+  layout: parts            # parts — 4 части (27 узлов mpk27); whole — контроль: целый граф 27 узлов + та же голова
+  fusion_op: attention     # attention — fuse_k/fuse_q A1; concat — конкатенация + линейный (как SignSeek)
+  rest_mlp: false          # true — + MLP остальных 58 точек частей (85 точек, как A1; справочно)
+  groups: 16               # их train_joint.yaml (как slgcn_orig.yaml)
+  block_size: 41
+  keep_rate: 0.9
+  keep_ramp_steps: null    # доля 0,4 бюджета (задаёт конфиг серии, как M12-1)
+  d_model: 192             # голова — как configs/a0.yaml (A1)
+  n_layers: 3
+  heads: 4
+  ff_mult: 4
+  conv_k: 15
+  tconv_k: 5
+  dropout: 0.1
+  T: 32
+  emb_dim: 256
+  emb_scale: 16.0
+  eps: 1.0e-3
+  clip: 10.0
+  widths: [16, 48, 96]     # кратны groups 16; Bukva: 4 920 274 параметров против 4 896 945 у ориг. SL-GCN (+0,5 %)

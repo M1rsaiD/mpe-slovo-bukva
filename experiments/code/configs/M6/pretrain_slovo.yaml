@@ -1,0 +1,26 @@
+# предобучение на всех записях; 5 % исполнителей — выбор контрольной точки. Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../a0.yaml
+experiment: M6
+condition: pretrain_slovo
+plan:
+  seeds:
+  - 0
+  - 1
+  - 2
+  folds:
+  - all
+data:
+  dataset: slovo
+  cache: cache/slovo.npz
+  split: splits/slovo_pretrain_all.json
+  fold: null
+  disjoint:
+  - - train
+    - val
+  partial_split_ok: false
+  has_test: false
+aug:
+  boundary_inward_only: true
+train:
+  steps: 15609
+  eval_every: 780

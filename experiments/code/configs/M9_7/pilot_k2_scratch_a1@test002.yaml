@@ -1,0 +1,32 @@
+# пилот, новый протокол: бюджет scratch 1466.2 эпох × 70 записей. Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../a0.yaml
+experiment: M9_7
+condition: pilot_k2_scratch_a1
+plan:
+  seeds:
+  - 0
+  - 1
+  - 2
+  folds:
+  - test002
+data:
+  dataset: pilot
+  cache: cache/pilot.npz
+  split: splits/pilot_loso_k2.json
+  fold: null
+  disjoint:
+  - - train
+    - test
+  - - val
+    - test
+  partial_split_ok: true
+aug:
+  boundary_inward_only: true
+train:
+  steps: 802
+  eval_every: 40
+  compile: false
+  merge_val: false
+  select: last
+  ema: true
+  ema_warmup: true

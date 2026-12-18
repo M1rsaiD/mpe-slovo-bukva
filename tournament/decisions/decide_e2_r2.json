@@ -1,0 +1,209 @@
+{
+ "step": "r2",
+ "current": "v0",
+ "candidate": "in_r2",
+ "levers_current": [],
+ "levers_candidate": [
+  "r2"
+ ],
+ "accepted": false,
+ "threshold": 1.0082,
+ "delta": 1.0081957667939179,
+ "micro": {
+  "current": 82.883,
+  "candidate": 83.365,
+  "diff": 0.482,
+  "better": "7/10",
+  "accepted": false,
+  "per_cell": {
+   "slovo/fold1": -0.6,
+   "slovo/fold2": 1.15,
+   "slovo/fold3": 0.86,
+   "slovo/fold4": 0.32,
+   "slovo/fold5": -2.29,
+   "bukva/fold1": 0.31,
+   "bukva/fold2": -0.72,
+   "bukva/fold3": 2.27,
+   "bukva/fold4": 1.11,
+   "bukva/fold5": 2.42
+  }
+ },
+ "macro_ref": {
+  "current": 82.696,
+  "candidate": 82.497,
+  "diff": -0.199,
+  "better": "5/10",
+  "accepted": false,
+  "per_cell": {
+   "slovo/fold1": -2.27,
+   "slovo/fold2": 0.87,
+   "slovo/fold3": 0.66,
+   "slovo/fold4": -1.0,
+   "slovo/fold5": -2.03,
+   "bukva/fold1": -1.85,
+   "bukva/fold2": -1.62,
+   "bukva/fold3": 2.31,
+   "bukva/fold4": 2.2,
+   "bukva/fold5": 0.73
+  }
+ },
+ "last_ref": {
+  "current": 83.025,
+  "candidate": 83.783,
+  "diff": 0.758,
+  "better": "7/10",
+  "accepted": false,
+  "per_cell": {
+   "slovo/fold1": -1.01,
+   "slovo/fold2": 1.64,
+   "slovo/fold3": 1.87,
+   "slovo/fold4": 0.49,
+   "slovo/fold5": -1.15,
+   "bukva/fold1": 0.0,
+   "bukva/fold2": 0.36,
+   "bukva/fold3": 1.89,
+   "bukva/fold4": 1.48,
+   "bukva/fold5": 2.02
+  }
+ },
+ "without_group": {
+  "1": {
+   "current": 82.151,
+   "candidate": 82.71,
+   "diff": 0.56,
+   "better": "7/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -0.6,
+    "slovo/fold2": 1.56,
+    "slovo/fold3": 0.94,
+    "slovo/fold4": 0.86,
+    "slovo/fold5": -2.4,
+    "bukva/fold1": 0.31,
+    "bukva/fold2": -0.79,
+    "bukva/fold3": 2.17,
+    "bukva/fold4": 1.14,
+    "bukva/fold5": 2.42
+   }
+  },
+  "2": {
+   "current": 83.182,
+   "candidate": 83.654,
+   "diff": 0.472,
+   "better": "7/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -1.15,
+    "slovo/fold2": 1.15,
+    "slovo/fold3": 1.45,
+    "slovo/fold4": 0.4,
+    "slovo/fold5": -3.11,
+    "bukva/fold1": 0.31,
+    "bukva/fold2": -0.72,
+    "bukva/fold3": 2.54,
+    "bukva/fold4": 1.11,
+    "bukva/fold5": 2.74
+   }
+  },
+  "3": {
+   "current": 83.678,
+   "candidate": 83.972,
+   "diff": 0.293,
+   "better": "5/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -0.82,
+    "slovo/fold2": 0.57,
+    "slovo/fold3": 0.86,
+    "slovo/fold4": 0.66,
+    "slovo/fold5": -1.49,
+    "bukva/fold1": 0.0,
+    "bukva/fold2": -0.82,
+    "bukva/fold3": 2.79,
+    "bukva/fold4": 1.64,
+    "bukva/fold5": -0.47
+   }
+  },
+  "4": {
+   "current": 83.304,
+   "candidate": 83.609,
+   "diff": 0.304,
+   "better": "5/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": 0.0,
+    "slovo/fold2": 1.2,
+    "slovo/fold3": -0.6,
+    "slovo/fold4": 0.32,
+    "slovo/fold5": -2.35,
+    "bukva/fold1": -0.34,
+    "bukva/fold2": -0.72,
+    "bukva/fold3": 2.0,
+    "bukva/fold4": 1.11,
+    "bukva/fold5": 2.42
+   }
+  },
+  "5": {
+   "current": 82.743,
+   "candidate": 83.346,
+   "diff": 0.603,
+   "better": "5/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -0.46,
+    "slovo/fold2": 1.2,
+    "slovo/fold3": 1.65,
+    "slovo/fold4": -0.68,
+    "slovo/fold5": -2.29,
+    "bukva/fold1": 0.0,
+    "bukva/fold2": -1.04,
+    "bukva/fold3": 1.73,
+    "bukva/fold4": 2.79,
+    "bukva/fold5": 3.12
+   }
+  }
+ },
+ "without_group_line": "без группы j (22.7): решение совпало у 5/5 групп теста Slovo",
+ "m13_seed_spread": {
+  "val_top1": {
+   "slovo": {
+    "42": 79.012,
+    "43": 79.497,
+    "44": 79.376,
+    "45": 78.906,
+    "46": 79.483
+   },
+   "bukva": {
+    "42": 86.029,
+    "43": 86.764,
+    "44": 86.229,
+    "45": 86.029,
+    "46": 86.839
+   }
+  },
+  "range": {
+   "slovo": 0.591,
+   "bukva": 0.81
+  },
+  "gap_42_44": 0.611,
+  "note": null
+ },
+ "u02_sohn_branch": "",
+ "code": "код прогонов этапа (20): коммиты ae482ae; код этапа (scripts/uzsohn_code.txt) между ними одинаков; с незакоммиченным кодом этапа (dirty) — 0",
+ "params": {
+  "v0": {
+   "total": {
+    "slovo": 2125704,
+    "bukva": 1753024
+   },
+   "params_stem": 135936
+  },
+  "in_r2": {
+   "total": {
+    "slovo": 2275272,
+    "bukva": 1902592
+   },
+   "params_stem": 285504
+  }
+ }
+}

@@ -1,0 +1,16 @@
+# E1.6: Transformer with CLS, 2 layers, 4 heads, d 256. d_ff — not given in the paper [start].
+base: ../common.yaml
+model:
+  arch: transformer_cls
+  input: mpk
+  in_channels: [0, 1, 4]
+  d_model: 256
+  n_layers: 2
+  heads: 4
+  d_ff: 1024
+  T: 32
+  dropout: 0.1
+  eps: 1.0e-3
+  clip: 10.0
+  emb_dim: 256
+  emb_scale: 16.0

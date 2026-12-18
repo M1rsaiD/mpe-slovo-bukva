@@ -1,0 +1,67 @@
+# Общий рецепт всех моделей (SPEC_MPK §4–5): всё, кроме блока model. [старт] — стартовые значения консультанта.
+# Модель: configs/a0.yaml (МПК A0) или configs/models/*.yaml (базовые линии) — `base: common.yaml` + блок model.
+seed: null                 # обязателен: --seed
+device: cuda
+loss:
+  label_smoothing: 0.1
+  lambda_emb: 0.5          # [старт]
+  beta_part: 0.1           # [старт]
+aug:
+  boundary_shift: 5        # §4; Slovo/пилот — только внутрь
+  boundary_inward_only: null   # задаётся в конфиге набора
+  min_keep_frac: 0.5       # сдвиг внутрь оставляет ≥ половины клипа (не задано SPEC; консервативно)
+  tempo: [0.5, 2.0]
+  p_drop: 0.1
+  p_dup: 0.3
+  p_hand_drop: [0.20, 0.25]
+  rot_deg: 15.0            # [старт]
+  scale: [0.9, 1.1]        # [старт]
+  shift: 0.05              # [старт] «малый сдвиг», доля ширины кадра
+  hand_jitter: 0.002       # [старт] σ шума точек кисти, доля ширины кадра
+  window: mpk              # M7 (§10.2 п. 5): e1 — окно рецепта SPEC_E1 v0.2 (sample_clip, time_scale) вместо темпа/границ
+  spatial: mpk             # M7: e1 — пространственные аугментации SPEC_E1 v0.2 в нормировке E1 (только вход e1)
+  e1: {time_scale: [0.8, 1.2], rot_deg: 15.0, scale: [0.9, 1.1], shift: 0.1, noise_std: 0.01, p_hand_drop: 0.1}
+  # M11-Г2 (window: samslr): окно и аугментации SL-GCN SAM-SLR — буфер buf кадров, обучение — подряд win из него,
+  # отражение с вероятностью mirror_p, сдвиг ±shift_px пикселей кадра side×side; прочие аугментации выше не применяются
+  samslr: {buf: 150, win: 100, mirror_p: 0.5, shift_px: 10.0, side: 512.0}
+train:
+  steps: null              # обязателен в конфиге набора
+  warmup_frac: 0.05
+  batch_size: 128          # как E1 (бюджет в шагах одинаков у всех моделей, §4)
+  lr: 1.0e-3
+  weight_decay: 0.05
+  eval_every: null
+  compile: true            # torch.compile: ≈66 против 36 шаг/с (batch 128, RTX 5080)
+  augment: true            # A-без-аугм: false
+  ema: false               # A-EMA: true (приём обучения: если примут — для всех моделей)
+  ema_decay: 0.999         # [старт] §6
+  ema_decay_short: 0.99    # [старт] при steps < ema_short_below
+  ema_short_below: 3000
+  ema_warmup: false        # M9.7: true — decay_t = min(decay, (1+t)/(10+t)); false — прежние прогоны
+  refit_trainval: false    # §5.0 п. 3 (пилот): true — затем заново на train ∪ val с best_step шагов
+  merge_val: false         # M7 (§10.3 п. 7): true — сразу train ∪ val, бюджет шагов фиксирован заранее
+  select: best_val         # best_val | last — контрольная точка по val или последний шаг (M7, пилот)
+  optimizer: adamw          # M11-Г2: sgd_samslr — рецепт SAM-SLR train_joint.yaml (samslr_opt; steps/eval_every не действуют)
+  samslr_opt: {epochs: 250, batch_size: 64, lr: 0.1, momentum: 0.9, nesterov: true, weight_decay: 1.0e-4,
+               warmup_epochs: 20, lr_steps: [150, 200]}
+  deterministic: false     # true ≈ вдвое медленнее; SDPA-backward всё равно недетерминирован (как и в E1, warn_only)
+finetune:                  # §4 [решено]: дообучение — init_from: путь к best.pt, backbone_lr_mult: 0.1
+  init_from: false         # false — с нуля
+  freeze_steps: 0          # шагов с замороженным кодировщиком (§4: 10–30 эпох → в шагах)
+  unfreeze_every: 0        # шагов между разморозкой групп слоёв сверху вниз (0 — все сразу)
+  backbone_lr_mult: 1.0
+dominant:                  # A-доминант (§6): detected — левшей отражать (x → 1 − x, смена сторон)
+  mode: none
+  ratio: 1.25              # как E1: рука с ≥ 1,25× кадров другой — ведущая, иначе unclear
+synth:                     # A-синт (§6): синтетические исполнители E1 без изменений, только train
+  enabled: false
+  n_per_signer: 5          # как E1 (uzsign_e1/configs/base.yaml)
+  params:
+    shoulder_scale: [0.9, 1.1]
+    arm_scale: [0.9, 1.1]
+    hand_scale: [0.9, 1.1]
+    rot_deg: [-10.0, 10.0]
+eval:
+  latency_runs: 100        # §6 тест 6: медиана из 100 прогонов, batch 1, ЦП
+  n_bootstrap: 2000
+  ci: 0.95

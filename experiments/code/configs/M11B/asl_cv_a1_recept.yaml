@@ -1,0 +1,29 @@
+# M11 Б: влияние препроцессинга — рецепт A1 (интерполяция пропусков). Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../a0.yaml
+experiment: M11B
+condition: asl_cv_a1_recept
+plan:
+  seeds:
+  - 0
+  folds:
+  - fold1
+data:
+  dataset: asl_signs
+  cache: cache/asl_signs.npz
+  split: splits/asl_signs_cv5.json
+  fold: null
+  disjoint:
+  - - train
+    - val
+  - - train
+    - test
+  - - val
+    - test
+  partial_split_ok: false
+  extractor: asl-signs:kaggle-legacy-holistic-543
+aug:
+  boundary_inward_only: true
+train:
+  steps: 52553
+  eval_every: 2628
+  ema: true

@@ -1,0 +1,209 @@
+{
+ "step": "U01b",
+ "current": "v0",
+ "candidate": "in_u01b",
+ "levers_current": [],
+ "levers_candidate": [
+  "u01b"
+ ],
+ "accepted": false,
+ "threshold": 1.0082,
+ "delta": 1.0081957667939179,
+ "micro": {
+  "current": 82.883,
+  "candidate": 83.598,
+  "diff": 0.715,
+  "better": "6/10",
+  "accepted": false,
+  "per_cell": {
+   "slovo/fold1": -0.6,
+   "slovo/fold2": 1.96,
+   "slovo/fold3": 1.72,
+   "slovo/fold4": 0.49,
+   "slovo/fold5": -0.38,
+   "bukva/fold1": 2.77,
+   "bukva/fold2": 0.0,
+   "bukva/fold3": 0.76,
+   "bukva/fold4": -0.37,
+   "bukva/fold5": 0.81
+  }
+ },
+ "macro_ref": {
+  "current": 82.696,
+  "candidate": 83.362,
+  "diff": 0.666,
+  "better": "6/10",
+  "accepted": false,
+  "per_cell": {
+   "slovo/fold1": -1.78,
+   "slovo/fold2": 3.55,
+   "slovo/fold3": 4.11,
+   "slovo/fold4": 0.33,
+   "slovo/fold5": -0.98,
+   "bukva/fold1": 2.34,
+   "bukva/fold2": -1.22,
+   "bukva/fold3": 0.13,
+   "bukva/fold4": -0.47,
+   "bukva/fold5": 0.65
+  }
+ },
+ "last_ref": {
+  "current": 83.025,
+  "candidate": 83.548,
+  "diff": 0.523,
+  "better": "6/10",
+  "accepted": false,
+  "per_cell": {
+   "slovo/fold1": -1.41,
+   "slovo/fold2": 0.82,
+   "slovo/fold3": 1.43,
+   "slovo/fold4": 0.97,
+   "slovo/fold5": -0.57,
+   "bukva/fold1": 2.15,
+   "bukva/fold2": 1.44,
+   "bukva/fold3": 1.14,
+   "bukva/fold4": -0.74,
+   "bukva/fold5": 0.0
+  }
+ },
+ "without_group": {
+  "1": {
+   "current": 82.151,
+   "candidate": 82.858,
+   "diff": 0.707,
+   "better": "6/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -0.6,
+    "slovo/fold2": 0.94,
+    "slovo/fold3": 2.03,
+    "slovo/fold4": 0.64,
+    "slovo/fold5": 0.0,
+    "bukva/fold1": 2.77,
+    "bukva/fold2": 0.0,
+    "bukva/fold3": 0.87,
+    "bukva/fold4": -0.38,
+    "bukva/fold5": 0.81
+   }
+  },
+  "2": {
+   "current": 83.182,
+   "candidate": 83.804,
+   "diff": 0.622,
+   "better": "6/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -1.15,
+    "slovo/fold2": 1.96,
+    "slovo/fold3": 1.74,
+    "slovo/fold4": 0.4,
+    "slovo/fold5": -0.93,
+    "bukva/fold1": 2.77,
+    "bukva/fold2": 0.0,
+    "bukva/fold3": 0.42,
+    "bukva/fold4": -0.37,
+    "bukva/fold5": 1.37
+   }
+  },
+  "3": {
+   "current": 83.678,
+   "candidate": 84.704,
+   "diff": 1.026,
+   "better": "7/10",
+   "accepted": true,
+   "per_cell": {
+    "slovo/fold1": -0.41,
+    "slovo/fold2": 3.43,
+    "slovo/fold3": 1.72,
+    "slovo/fold4": 1.1,
+    "slovo/fold5": -0.25,
+    "bukva/fold1": 3.01,
+    "bukva/fold2": 0.82,
+    "bukva/fold3": 1.59,
+    "bukva/fold4": -1.23,
+    "bukva/fold5": 0.47
+   }
+  },
+  "4": {
+   "current": 83.304,
+   "candidate": 83.998,
+   "diff": 0.694,
+   "better": "6/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -0.27,
+    "slovo/fold2": 1.89,
+    "slovo/fold3": 1.59,
+    "slovo/fold4": 0.49,
+    "slovo/fold5": -0.39,
+    "bukva/fold1": 2.39,
+    "bukva/fold2": 0.0,
+    "bukva/fold3": 0.8,
+    "bukva/fold4": -0.37,
+    "bukva/fold5": 0.81
+   }
+  },
+  "5": {
+   "current": 82.743,
+   "candidate": 83.248,
+   "diff": 0.506,
+   "better": "5/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -0.46,
+    "slovo/fold2": 1.72,
+    "slovo/fold3": 1.49,
+    "slovo/fold4": -0.23,
+    "slovo/fold5": -0.38,
+    "bukva/fold1": 2.64,
+    "bukva/fold2": -1.55,
+    "bukva/fold3": 0.43,
+    "bukva/fold4": 1.4,
+    "bukva/fold5": 0.0
+   }
+  }
+ },
+ "without_group_line": "без группы j (22.7): решение совпало у 4/5 групп теста Slovo; не совпало у групп 3 — у пар UzSohn − X на Slovo пометка «отбор не вложенный»",
+ "m13_seed_spread": {
+  "val_top1": {
+   "slovo": {
+    "42": 79.012,
+    "43": 79.497,
+    "44": 79.376,
+    "45": 78.906,
+    "46": 79.483
+   },
+   "bukva": {
+    "42": 86.029,
+    "43": 86.764,
+    "44": 86.229,
+    "45": 86.029,
+    "46": 86.839
+   }
+  },
+  "range": {
+   "slovo": 0.591,
+   "bukva": 0.81
+  },
+  "gap_42_44": 0.611,
+  "note": null
+ },
+ "u02_sohn_branch": "",
+ "code": "код прогонов этапа (20): коммиты ae482ae; код этапа (scripts/uzsohn_code.txt) между ними одинаков; с незакоммиченным кодом этапа (dirty) — 0",
+ "params": {
+  "v0": {
+   "total": {
+    "slovo": 2125704,
+    "bukva": 1753024
+   },
+   "params_stem": 135936
+  },
+  "in_u01b": {
+   "total": {
+    "slovo": 2141832,
+    "bukva": 1769152
+   },
+   "params_stem": 152064
+  }
+ }
+}

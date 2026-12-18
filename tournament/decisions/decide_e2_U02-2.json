@@ -1,0 +1,209 @@
+{
+ "step": "U02-2",
+ "current": "v0",
+ "candidate": "in_u02c",
+ "levers_current": [],
+ "levers_candidate": [
+  "u02c"
+ ],
+ "accepted": false,
+ "threshold": 1.0082,
+ "delta": 1.0081957667939179,
+ "micro": {
+  "current": 82.883,
+  "candidate": 80.88,
+  "diff": -2.003,
+  "better": "1/10",
+  "accepted": false,
+  "per_cell": {
+   "slovo/fold1": -1.81,
+   "slovo/fold2": 1.15,
+   "slovo/fold3": -1.72,
+   "slovo/fold4": -0.32,
+   "slovo/fold5": -0.76,
+   "bukva/fold1": -3.38,
+   "bukva/fold2": -2.88,
+   "bukva/fold3": -0.76,
+   "bukva/fold4": -5.9,
+   "bukva/fold5": -3.63
+  }
+ },
+ "macro_ref": {
+  "current": 82.696,
+  "candidate": 80.847,
+  "diff": -1.849,
+  "better": "3/10",
+  "accepted": false,
+  "per_cell": {
+   "slovo/fold1": -1.57,
+   "slovo/fold2": 2.15,
+   "slovo/fold3": 2.49,
+   "slovo/fold4": -4.63,
+   "slovo/fold5": -2.83,
+   "bukva/fold1": -3.01,
+   "bukva/fold2": -2.1,
+   "bukva/fold3": 0.08,
+   "bukva/fold4": -4.82,
+   "bukva/fold5": -4.25
+  }
+ },
+ "last_ref": {
+  "current": 83.025,
+  "candidate": 73.08,
+  "diff": -9.945,
+  "better": "1/10",
+  "accepted": false,
+  "per_cell": {
+   "slovo/fold1": -2.42,
+   "slovo/fold2": 1.15,
+   "slovo/fold3": -77.19,
+   "slovo/fold4": -0.97,
+   "slovo/fold5": -0.96,
+   "bukva/fold1": -4.31,
+   "bukva/fold2": -2.16,
+   "bukva/fold3": -1.52,
+   "bukva/fold4": -6.64,
+   "bukva/fold5": -4.44
+  }
+ },
+ "without_group": {
+  "1": {
+   "current": 82.151,
+   "candidate": 80.1,
+   "diff": -2.05,
+   "better": "2/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -1.81,
+    "slovo/fold2": 0.31,
+    "slovo/fold3": -1.72,
+    "slovo/fold4": -0.64,
+    "slovo/fold5": 0.9,
+    "bukva/fold1": -3.38,
+    "bukva/fold2": -3.16,
+    "bukva/fold3": -1.3,
+    "bukva/fold4": -6.06,
+    "bukva/fold5": -3.63
+   }
+  },
+  "2": {
+   "current": 83.182,
+   "candidate": 81.103,
+   "diff": -2.078,
+   "better": "1/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -2.31,
+    "slovo/fold2": 1.15,
+    "slovo/fold3": -0.58,
+    "slovo/fold4": 0.0,
+    "slovo/fold5": -2.8,
+    "bukva/fold1": -3.38,
+    "bukva/fold2": -2.88,
+    "bukva/fold3": -0.42,
+    "bukva/fold4": -5.9,
+    "bukva/fold5": -3.65
+   }
+  },
+  "3": {
+   "current": 83.678,
+   "candidate": 81.993,
+   "diff": -1.685,
+   "better": "2/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -2.46,
+    "slovo/fold2": 0.86,
+    "slovo/fold3": -1.72,
+    "slovo/fold4": 0.66,
+    "slovo/fold5": -0.25,
+    "bukva/fold1": -3.01,
+    "bukva/fold2": -2.04,
+    "bukva/fold3": -0.4,
+    "bukva/fold4": -6.15,
+    "bukva/fold5": -2.35
+   }
+  },
+  "4": {
+   "current": 83.304,
+   "candidate": 81.41,
+   "diff": -1.894,
+   "better": "1/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -0.8,
+    "slovo/fold2": 1.89,
+    "slovo/fold3": -2.39,
+    "slovo/fold4": -0.32,
+    "slovo/fold5": -0.98,
+    "bukva/fold1": -2.73,
+    "bukva/fold2": -2.88,
+    "bukva/fold3": -1.2,
+    "bukva/fold4": -5.9,
+    "bukva/fold5": -3.63
+   }
+  },
+  "5": {
+   "current": 82.743,
+   "candidate": 80.453,
+   "diff": -2.29,
+   "better": "1/10",
+   "accepted": false,
+   "per_cell": {
+    "slovo/fold1": -1.83,
+    "slovo/fold2": 1.03,
+    "slovo/fold3": -1.82,
+    "slovo/fold4": -1.36,
+    "slovo/fold5": -0.76,
+    "bukva/fold1": -3.96,
+    "bukva/fold2": -3.11,
+    "bukva/fold3": -0.87,
+    "bukva/fold4": -6.05,
+    "bukva/fold5": -4.17
+   }
+  }
+ },
+ "without_group_line": "без группы j (22.7): решение совпало у 5/5 групп теста Slovo",
+ "m13_seed_spread": {
+  "val_top1": {
+   "slovo": {
+    "42": 79.012,
+    "43": 79.497,
+    "44": 79.376,
+    "45": 78.906,
+    "46": 79.483
+   },
+   "bukva": {
+    "42": 86.029,
+    "43": 86.764,
+    "44": 86.229,
+    "45": 86.029,
+    "46": 86.839
+   }
+  },
+  "range": {
+   "slovo": 0.591,
+   "bukva": 0.81
+  },
+  "gap_42_44": 0.611,
+  "note": null
+ },
+ "u02_sohn_branch": "Опора U02 — после масок (вариант (в)): ветка Sohn (нет кадра с обоими плечами; нормировка Sohn, вход = вход плеча без U02 — у U02-1 и U02-2 Sohn бит в бит) — bukva: обучение 251738/3840000 (6.56 %), оценка 0/1386; slovo: обучение 1882327/27187200 (6.92 %), оценка 0/2945. Там U02 не действует; знак влияния ветки Sohn на Δ U02 не установлен (BN части, угроза 14; к3 0033 разд. 2, к1 0126 разд. Е): у u02s эти примеры — выбросы масштаба и через BN части меняют нормировку остальных",
+ "code": "код прогонов этапа (20): коммиты ae482ae; код этапа (scripts/uzsohn_code.txt) между ними одинаков; с незакоммиченным кодом этапа (dirty) — 0",
+ "params": {
+  "v0": {
+   "total": {
+    "slovo": 2125704,
+    "bukva": 1753024
+   },
+   "params_stem": 135936
+  },
+  "in_u02c": {
+   "total": {
+    "slovo": 2125704,
+    "bukva": 1753024
+   },
+   "params_stem": 135936
+  }
+ }
+}

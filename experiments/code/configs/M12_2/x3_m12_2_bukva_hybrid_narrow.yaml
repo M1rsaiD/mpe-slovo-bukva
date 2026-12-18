@@ -1,0 +1,36 @@
+# M12-2 (0052): узкий гибрид (≈ 4,9 млн, как ориг. SL-GCN), без rest_mlp, внимание; затравки 1, 2 (★). Сгенерировано scripts/m12_2n_configs.py — правки вносить туда.
+base: ../models/slgcn_hybrid_narrow.yaml
+experiment: M12_2
+condition: m12_2_bukva_hybrid_narrow
+plan:
+  seeds:
+  - 1
+  - 2
+  folds:
+  - fold1
+  - fold2
+  - fold3
+  - fold4
+  - fold5
+data:
+  dataset: bukva
+  cache: cache/bukva.npz
+  split: splits/bukva_p5.json
+  fold: null
+  disjoint:
+  - - train
+    - val
+  - - train
+    - test
+  - - val
+    - test
+  partial_split_ok: false
+aug:
+  boundary_inward_only: false
+train:
+  steps: 2154
+  eval_every: 108
+  ema: true
+  compile: false
+model:
+  keep_ramp_steps: 862

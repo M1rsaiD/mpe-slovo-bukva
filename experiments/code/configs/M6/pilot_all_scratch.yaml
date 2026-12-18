@@ -1,0 +1,30 @@
+# пилот, предварительно. Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../a0.yaml
+experiment: M6
+condition: pilot_all_scratch
+plan:
+  seeds:
+  - 0
+  - 1
+  - 2
+  folds:
+  - test002
+  - test003
+data:
+  dataset: pilot
+  cache: cache/pilot.npz
+  split: splits/pilot_loso.json
+  fold: null
+  disjoint:
+  - - train
+    - test
+  - - val
+    - test
+  partial_split_ok: false
+aug:
+  boundary_inward_only: true
+train:
+  steps: 120
+  eval_every: 10
+  refit_trainval: true
+  compile: false

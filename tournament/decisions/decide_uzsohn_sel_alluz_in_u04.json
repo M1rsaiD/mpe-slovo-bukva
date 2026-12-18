@@ -1,0 +1,24 @@
+{
+ "idea": "U04",
+ "current": "uzsohn_sel_alluz_v0",
+ "candidate": "uzsohn_sel_alluz_in_u04",
+ "macro_current": 26.437,
+ "macro_candidate": 25.2,
+ "diff": -1.237,
+ "better": "2/10",
+ "threshold": 1.0082,
+ "delta": 1.0081957667939179,
+ "accepted": false,
+ "per_vk": {
+  "S11": 1.79,
+  "S12": -3.97,
+  "S01": -1.21,
+  "S02": -0.32,
+  "S03": 3.7,
+  "S04": -5.66,
+  "S05": -0.74,
+  "S07": -5.26,
+  "S08": 0.0,
+  "S09": -0.7
+ }
+}

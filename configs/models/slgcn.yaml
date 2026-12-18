@@ -1,0 +1,18 @@
+# SL-GCN (Jiang et al., CVPRW 2021), joint stream only, 27-node MPE graph; blocks as in stgcn.yaml. keep_prob, drop_block_t — [start].
+base: ../common.yaml
+model:
+  arch: slgcn
+  input: mpk
+  in_channels: [0, 1, 2, 3, 4, 5]
+  blocks: [[64, 1], [64, 1], [64, 1], [64, 1], [128, 2], [128, 1], [128, 1], [256, 2], [256, 1], [256, 1]]
+  t_kernel: 9
+  groups: 8
+  stc_ratio: 2
+  keep_prob: 0.9
+  drop_block_t: 9
+  T: 32
+  dropout: 0.1
+  eps: 1.0e-3
+  clip: 10.0
+  emb_dim: 256
+  emb_scale: 16.0

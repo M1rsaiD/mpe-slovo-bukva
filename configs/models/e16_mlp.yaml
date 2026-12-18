@@ -1,0 +1,13 @@
+# E1.6, lower bound: mean over frames → FC + ReLU → head. hidden — not given in the paper [start].
+base: ../common.yaml
+model:
+  arch: mlp_mean
+  input: mpk
+  in_channels: [0, 1, 4]
+  hidden: 1024
+  T: 32
+  dropout: 0.1
+  eps: 1.0e-3
+  clip: 10.0
+  emb_dim: 256
+  emb_scale: 16.0

@@ -1,0 +1,35 @@
+# МПК A0 (SPEC_MPK §3–4). [старт] — стартовые значения консультанта; менять только по валидации с записью в журнал.
+base: common.yaml
+model:
+  input: mpk               # мост M2: e1 — значения E1 (вместе с norm: none)
+  arch: mpk                # реестр model.build_model: mpk | базовые линии mpk.baselines.REGISTRY
+  d_model: 192             # [старт] §3.5
+  n_layers: 3              # [старт] §3.5
+  heads: 4
+  ff_mult: 4
+  conv_k: 15               # глубинная свёртка Conformer
+  tconv_k: 5               # Conv1D k=5
+  gc_channels: [64, 128]   # 6 → 64 → 128 → D
+  dropout: 0.1
+  T: 32                    # [решено] §2.3
+  emb_dim: 256
+  emb_scale: 16.0          # [старт] s
+  eps: 1.0e-3              # §3.1
+  clip: 10.0               # §3.1
+  # рычаги вариантов M3/M4 (§6) — здесь значения A0; вариант меняет ровно один ключ
+  features: [body, local, mask]   # A-тело [body, mask]; A-кисть [local, mask]; A-маска [body, local]
+  use_z: false             # A-z (кэш с z)
+  norm: window             # A-нрм-кадр: frame; A-без-нрм: none (локальный канал отбрасывается)
+  hand_angles: false       # A-углы
+  use_face: true           # A-лицо: false
+  graph: true              # A-без-графа: false
+  hand_nodes: a0           # A-узлы: alt
+  far_edges: true          # A-дальние: false
+  streams: [J, B]          # A-кости [J]; A-движ [J, B, V]
+  fusion: mid              # A-позднее: late
+  part_tokens: true        # A-без-токенов: false
+  temporal: conformer      # A-трансф: transformer
+  tconv: true              # A-без-conv: false
+  pool: attention          # A-пул: mean
+  shared_hands: false      # A-общие-кисти: true
+  masked_bn: false         # A-маскBN: true

@@ -1,0 +1,38 @@
+# M11-Г3: config/st_gcn/kinetics-skeleton/train.yaml ST-GCN (@221c0e15) — рецепт авторов без изменений. Изменено только то,
+# что зависит от данных/железа: пути данных (test_feeder = наша валидация, как у них val_data.npy), num_class, раскладка графа
+# mpk27 (scripts/m11_stgcn/stgcn_mpk.py), device [0] (одна ГП вместо 4; batch 256 — как у них общий на 4 ГП),
+# work_dir. Не заданы, как у них (= значения по умолчанию их кода): weight_decay 1e-4, nesterov True, SGD momentum 0,9,
+# dropout 0, eval_interval 5, save_interval 10, num_worker 4. {work_dir}/{data}/{num_class} — run.py.
+work_dir: {work_dir}
+
+# feeder
+feeder: feeder.feeder.Feeder
+train_feeder_args:
+  random_choose: True
+  random_move: True
+  window_size: 150
+  data_path: {data}/train_data.npy
+  label_path: {data}/train_label.pkl
+test_feeder_args:
+  data_path: {data}/val_data.npy
+  label_path: {data}/val_label.pkl
+
+# model
+model: net.st_gcn.Model
+model_args:
+  in_channels: 3
+  num_class: {num_class}
+  edge_importance_weighting: True
+  graph_args:
+    layout: 'mpk27'
+    strategy: 'spatial'
+
+# training
+device: [0]
+batch_size: 256
+test_batch_size: 256
+
+#optim
+base_lr: 0.1
+step: [20, 30, 40, 50]
+num_epoch: 50

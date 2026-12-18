@@ -1,0 +1,30 @@
+{
+ "runs": [
+  "runs/UzSohn/asl_e0/pf1/seed42",
+  "runs/UzSohn/asl_e0/pf2/seed42",
+  "runs/UzSohn/asl_e0/pf3/seed42",
+  "runs/UzSohn/asl_e0/pf4/seed42",
+  "runs/UzSohn/asl_e0/pf5/seed42"
+ ],
+ "per_fold_ep83": [
+  71.90364527819229,
+  72.39760100423078,
+  72.13169830337645,
+  75.6255635707845,
+  74.46373850868233
+ ],
+ "epochs": [
+  20,
+  83
+ ],
+ "tol_pp": 1.5,
+ "max_abs_diff_ma5_pp": 3.2693847137899468,
+ "mean_diff_pp": -2.706383424004414,
+ "max_abs_diff_raw_pp": 3.6116322758540633,
+ "ours_max": 73.3090069178796,
+ "ref_max": 76.33,
+ "ours_ep83": 73.30444933305327,
+ "ref_ep83": 75.89,
+ "ref_epoch_to_epoch_sd_pp": 0.7664956922634997,
+ "passed": false
+}

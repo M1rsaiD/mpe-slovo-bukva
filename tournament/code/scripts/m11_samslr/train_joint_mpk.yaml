@@ -1,0 +1,51 @@
+# M11 Г: config/sign/train/train_joint.yaml SAM-SLR (@de6c53a6) — рецепт авторов без изменений. Изменено только то, что
+# зависит от данных/железа: пути данных (test_feeder = наша валидация, как у авторов val_data_joint.npy), num_class 1001,
+# feeder/graph — mpk27 (раскладка 27 узлов МПК), device [0] (одна ГП; batch 64 как у авторов). {fold}/{data} — run.py.
+Experiment_name: sam_slr_joint_{fold}
+
+# feeder
+feeder: mpk27.Feeder
+train_feeder_args:
+  data_path: {data}/train_data_joint.npy
+  label_path: {data}/train_label.pkl
+  debug: False
+  random_choose: True
+  window_size: 100
+  random_shift: True
+  normalization: True
+  random_mirror: True
+  random_mirror_p: 0.5
+  is_vector: False
+
+test_feeder_args:
+  data_path: {data}/val_data_joint.npy
+  label_path: {data}/val_label.pkl
+  random_mirror: False
+  normalization: True
+
+# model
+model: model.decouple_gcn_attn.Model
+model_args:
+  num_class: 1001
+  num_point: 27
+  num_person: 1
+  graph: mpk27.Graph
+  groups: 16
+  block_size: 41
+  graph_args:
+    labeling_mode: 'spatial'
+
+#optim
+weight_decay: 0.0001
+base_lr: 0.1
+step: [150, 200]
+
+# training
+device: [0]
+keep_rate: 0.9
+only_train_epoch: 1
+batch_size: 64
+test_batch_size: 64
+num_epoch: 250
+nesterov: True
+warm_up_epoch: 20

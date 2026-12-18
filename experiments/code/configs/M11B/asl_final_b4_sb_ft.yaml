@@ -1,0 +1,33 @@
+# M11 Б: Б-4 — A1, предобучение Slovo + Bukva (M8.3) → asl-signs. Сгенерировано scripts/make_configs.py — правки вносить туда.
+base: ../a0.yaml
+experiment: M11B
+condition: asl_final_b4_sb_ft
+plan:
+  seeds:
+  - 0
+  folds:
+  - all
+data:
+  dataset: asl_signs
+  cache: cache/asl_signs_zero.npz
+  split: splits/asl_signs_final.json
+  fold: null
+  disjoint:
+  - - train
+    - val
+  partial_split_ok: false
+  has_test: false
+  extractor: asl-signs:kaggle-legacy-holistic-543
+aug:
+  boundary_inward_only: true
+train:
+  steps: 73811
+  eval_every: 3691
+  ema: true
+  merge_val: true
+  select: last
+finetune:
+  init_from: '{runs}/M8/m83_pretrain_sb_a1/all/seed{seed}/best.pt'
+  freeze_steps: 14762
+  unfreeze_every: 4921
+  backbone_lr_mult: 0.1

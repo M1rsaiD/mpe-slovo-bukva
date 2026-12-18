@@ -1,0 +1,11 @@
+# MPE splits (SPEC_MPK §5.0–5.1). Paths are relative to the repository root.
+# python -m mpk.data splits --config configs/splits.yaml   (PYTHONPATH=src)
+seed: 0                       # split seed is fixed (§5.1); the split file is saved
+cache_dir: cache
+out_dir: splits
+folds: {n: 5, val_frac: 0.10}    # SD-5 protocol: 5 signer groups; val — 10 % of the signers of the other groups
+slovo: {min_clips_train: 500}    # 6 signers with ≥ 500 records — always train (E1 rule)
+bukva: {min_clips_train: null}   # no "heavy" signers (≤ 16 records per signer) — no exceptions
+pretrain_holdout_frac: 0.05      # §5.0 item 2: pretraining on all records, 5 % of signers — checkpoint selection
+official_val_frac: 0.10          # official splits (comparison with the literature only): val — as in E1
+shots: {bukva_p5: [1, 3, 4, 10]}   # k = 4 — M7 (§10.9 item 21)   # M6 ladder (§6): k records per class in train; "all" — the original split
